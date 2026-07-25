@@ -1,0 +1,7 @@
+{
+  "name": "lukas/backend",
+  "type": "project",
+  "require": {
+    "php": "^8.4"
+  }
+}
