@@ -1,11 +1,12 @@
 <?php
 require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../helpers/helpers.php';
+require_once __DIR__ . '/../../helpers/auth_helper.php';
 require_once __DIR__ . '/../../models/GastoVariable.php';
 
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: GET, POST, DELETE, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
+header('Access-Control-Allow-Headers: Content-Type, Authorization');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
@@ -15,11 +16,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 // Obtener ID de usuario
 $id_usuario = $_GET['id_usuario'] ?? null;
 
+if (!$id_usuario) {
+    enviarRespuestaJson(['error' => 'Falta el ID de usuario'], 400);
+}
+
+requireAuth($id_usuario);
+
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    if (!$id_usuario) {
-        enviarRespuestaJson(['error' => 'Falta el ID de usuario'], 400);
-    }
-    
     $gastos = GastoVariable::obtenerPorIdUsuario($id_usuario);
     $gastos_array = [];
     foreach ($gastos as $gasto) {

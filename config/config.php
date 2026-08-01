@@ -1,17 +1,35 @@
 <?php
 /**
- * Archivo de configuración para la conexión a Supabase
- * Aquí debes llenar tus datos de tu proyecto de Supabase
+ * Archivo de configuración para la conexión a Supabase.
+ * Los valores reales se leen de variables de entorno (Railway) o de un
+ * archivo .env local (no versionado) — ver .env.example.
  */
 
-// URL de tu proyecto de Supabase (ej: https://xxxxxxxxxxxx.supabase.co)
-define('SUPABASE_URL', 'https://rjsxltvfriguyugdvksi.supabase.co');
+$envPath = __DIR__ . '/../.env';
+if (file_exists($envPath)) {
+    foreach (file($envPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+        $line = trim($line);
+        if ($line === '' || str_starts_with($line, '#') || !str_contains($line, '=')) {
+            continue;
+        }
+        [$key, $value] = explode('=', $line, 2);
+        $key = trim($key);
+        $value = trim($value);
+        if (getenv($key) === false) {
+            putenv("$key=$value");
+        }
+    }
+}
 
-// Clave anónima pública de Supabase (anon public)
-define('SUPABASE_KEY', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJqc3hsdHZmcmlndXl1Z2R2a3NpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM4MTEwMjEsImV4cCI6MjA5OTM4NzAyMX0.idUHlNxilAcN1OXEbn9kVOQT1pNY7pimw6kUl63G5Vk');
+define('SUPABASE_URL', getenv('SUPABASE_URL') ?: '');
+define('SUPABASE_KEY', getenv('SUPABASE_KEY') ?: '');
+define('SUPABASE_SCHEMA', getenv('SUPABASE_SCHEMA') ?: 'public');
+define('DEBUG_MODE', getenv('DEBUG_MODE') === 'true');
+define('JWT_SECRET', getenv('JWT_SECRET') ?: '');
 
-// Nombre del esquema (generalmente es public)
-define('SUPABASE_SCHEMA', 'public');
-
-// Habilitar modo debug para ver mensajes de error detallados
-define('DEBUG_MODE', false);
+if (SUPABASE_URL === '' || SUPABASE_KEY === '' || JWT_SECRET === '') {
+    http_response_code(500);
+    header('Content-Type: application/json');
+    echo json_encode(['error' => 'Configuración del servidor incompleta: faltan SUPABASE_URL / SUPABASE_KEY / JWT_SECRET']);
+    exit;
+}

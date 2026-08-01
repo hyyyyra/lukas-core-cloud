@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../../../config/config.php';
 require_once __DIR__ . '/../../../helpers/helpers.php';
+require_once __DIR__ . '/../../../helpers/auth_helper.php';
 require_once __DIR__ . '/../../../models/Usuario.php';
 
 header('Access-Control-Allow-Origin: *');
@@ -85,7 +86,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $usuario->actualizarUltimoLogin();
 
-    enviarRespuestaJson(['usuario' => $usuario->toArray()]);
+    $token = generarToken($usuario->getIdUsuario(), $usuario->getEmailUsuario());
+    enviarRespuestaJson(['usuario' => $usuario->toArray(), 'token' => $token]);
 } else {
     enviarRespuestaJson(['error' => 'Método no permitido'], 405);
 }

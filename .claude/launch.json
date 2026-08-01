@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lukas-frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "../lukas-personal-finance", "run", "dev"],
+      "port": 3000
+    }
+  ]
+}

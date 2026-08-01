@@ -56,8 +56,6 @@ class PerfilFinanciero {
             'update_at' => date('Y-m-d H:i:s')
         ];
 
-        var_dump("=============== IMPRIMO ID_PERFILFINANCIERO =================");
-        var_dump($this->id_perfilfinanciero);
         if ($this->id_perfilfinanciero) {
             return supabaseRequest(
                 'PATCH',
