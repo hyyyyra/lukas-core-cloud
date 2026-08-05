@@ -60,6 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             $gastoIndispensable->setIdUsuario($id_usuario);
             $gastoIndispensable->setEtiqueta($item['etiqueta']);
             $gastoIndispensable->setMonto($item['monto']);
+            $gastoIndispensable->setCategoria($item['categoria'] ?? 'otros');
             $resultadoItem = $gastoIndispensable->guardar();
             if (!$resultadoItem['exito']) {
                 enviarRespuestaJson(['error' => 'Error al guardar un gasto indispensable'], 500);

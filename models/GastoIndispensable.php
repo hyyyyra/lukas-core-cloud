@@ -7,6 +7,7 @@ class GastoIndispensable {
     private $id_usuario;
     private $etiqueta;
     private $monto;
+    private $categoria;
     private $created_at;
 
     public function __construct($datos = []) {
@@ -15,6 +16,7 @@ class GastoIndispensable {
             $this->id_usuario = $datos['id_usuario'] ?? $datos['ID_USUARIO'] ?? null;
             $this->etiqueta = $datos['etiqueta'] ?? $datos['ETIQUETA'] ?? null;
             $this->monto = $datos['monto'] ?? $datos['MONTO'] ?? null;
+            $this->categoria = $datos['categoria'] ?? $datos['CATEGORIA'] ?? 'otros';
             $this->created_at = $datos['created_at'] ?? $datos['CREATED_AT'] ?? null;
         }
     }
@@ -24,12 +26,14 @@ class GastoIndispensable {
     public function getIdUsuario() { return $this->id_usuario; }
     public function getEtiqueta() { return $this->etiqueta; }
     public function getMonto() { return $this->monto; }
+    public function getCategoria() { return $this->categoria; }
     public function getCreatedAt() { return $this->created_at; }
 
     // Setters
     public function setIdUsuario($id_usuario) { $this->id_usuario = $id_usuario; }
     public function setEtiqueta($etiqueta) { $this->etiqueta = $etiqueta; }
     public function setMonto($monto) { $this->monto = $monto; }
+    public function setCategoria($categoria) { $this->categoria = $categoria; }
 
     /**
      * Crea un gasto indispensable
@@ -39,7 +43,8 @@ class GastoIndispensable {
         $datos = [
             'id_usuario' => $this->id_usuario,
             'etiqueta' => $this->etiqueta,
-            'monto' => $this->monto
+            'monto' => $this->monto,
+            'categoria' => $this->categoria ?? 'otros'
         ];
         return supabaseRequest('POST', 'gastos_indispensables', $datos);
     }
@@ -75,6 +80,7 @@ class GastoIndispensable {
             'id_usuario' => $this->id_usuario,
             'etiqueta' => $this->etiqueta,
             'monto' => $this->monto,
+            'categoria' => $this->categoria,
             'created_at' => $this->created_at
         ];
     }
