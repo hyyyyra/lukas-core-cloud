@@ -61,7 +61,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             $gastoIndispensable->setEtiqueta($item['etiqueta']);
             $gastoIndispensable->setMonto($item['monto']);
             $gastoIndispensable->setCategoria($item['categoria'] ?? 'otros');
+            $gastoIndispensable->setPagadoPeriodo($item['pagado_periodo'] ?? null);
             $resultadoItem = $gastoIndispensable->guardar();
+
+            // Red de seguridad: como los ítems previos ya fueron eliminados,
+            // si el insert falla por la columna pagado_periodo (migración 005
+            // pendiente), reintentamos sin ella para no perder los datos.
+            if (!$resultadoItem['exito'] && !empty($item['pagado_periodo'])) {
+                $gastoIndispensable->setPagadoPeriodo(null);
+                $resultadoItem = $gastoIndispensable->guardar();
+            }
+
             if (!$resultadoItem['exito']) {
                 enviarRespuestaJson(['error' => 'Error al guardar un gasto indispensable'], 500);
             }

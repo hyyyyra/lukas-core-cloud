@@ -8,6 +8,7 @@ class GastoIndispensable {
     private $etiqueta;
     private $monto;
     private $categoria;
+    private $pagado_periodo;
     private $created_at;
 
     public function __construct($datos = []) {
@@ -17,6 +18,7 @@ class GastoIndispensable {
             $this->etiqueta = $datos['etiqueta'] ?? $datos['ETIQUETA'] ?? null;
             $this->monto = $datos['monto'] ?? $datos['MONTO'] ?? null;
             $this->categoria = $datos['categoria'] ?? $datos['CATEGORIA'] ?? 'otros';
+            $this->pagado_periodo = $datos['pagado_periodo'] ?? $datos['PAGADO_PERIODO'] ?? null;
             $this->created_at = $datos['created_at'] ?? $datos['CREATED_AT'] ?? null;
         }
     }
@@ -27,6 +29,7 @@ class GastoIndispensable {
     public function getEtiqueta() { return $this->etiqueta; }
     public function getMonto() { return $this->monto; }
     public function getCategoria() { return $this->categoria; }
+    public function getPagadoPeriodo() { return $this->pagado_periodo; }
     public function getCreatedAt() { return $this->created_at; }
 
     // Setters
@@ -34,6 +37,7 @@ class GastoIndispensable {
     public function setEtiqueta($etiqueta) { $this->etiqueta = $etiqueta; }
     public function setMonto($monto) { $this->monto = $monto; }
     public function setCategoria($categoria) { $this->categoria = $categoria; }
+    public function setPagadoPeriodo($pagado_periodo) { $this->pagado_periodo = $pagado_periodo; }
 
     /**
      * Crea un gasto indispensable
@@ -46,6 +50,11 @@ class GastoIndispensable {
             'monto' => $this->monto,
             'categoria' => $this->categoria ?? 'otros'
         ];
+        // Solo se incluye si viene con valor: permite operar aunque la columna
+        // aun no exista en la BD (migracion 005 pendiente de aplicar).
+        if ($this->pagado_periodo !== null && $this->pagado_periodo !== '') {
+            $datos['pagado_periodo'] = $this->pagado_periodo;
+        }
         return supabaseRequest('POST', 'gastos_indispensables', $datos);
     }
 
@@ -81,6 +90,7 @@ class GastoIndispensable {
             'etiqueta' => $this->etiqueta,
             'monto' => $this->monto,
             'categoria' => $this->categoria,
+            'pagado_periodo' => $this->pagado_periodo,
             'created_at' => $this->created_at
         ];
     }
