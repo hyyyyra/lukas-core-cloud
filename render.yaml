@@ -1,0 +1,20 @@
+# Blueprint de Render. Al conectar el repo, Render lee este archivo y crea
+# el servicio web automaticamente. Plan gratis.
+services:
+  - type: web
+    name: lukas-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: SUPABASE_URL
+        sync: false        # Se pega el valor en el panel de Render (secreto)
+      - key: SUPABASE_KEY
+        sync: false        # Se pega el valor en el panel de Render (secreto)
+      - key: JWT_SECRET
+        sync: false        # Se pega el valor en el panel de Render (secreto)
+      - key: SUPABASE_SCHEMA
+        value: public
+      - key: DEBUG_MODE
+        value: "false"
